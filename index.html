@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حلم | HLM — متجر روبلوكس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* شريط الإعلان العلوي */
+    .top-announcement {
+      background: linear-gradient(90deg, rgba(126, 34, 206, 0.35), rgba(168, 85, 247, 0.25), rgba(126, 34, 206, 0.35));
+      border-bottom: 1px solid rgba(192, 132, 252, 0.25);
+      color: #f3e8ff;
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 20;
+    }
+
+    .top-announcement span {
+      color: #e879f9;
+      background: rgba(168, 85, 247, 0.2);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin: 0 4px;
+      border: 1px dashed rgba(232, 121, 249, 0.45);
+    }
+
+    /* توحيد حجم وشكل جميع صور الأقسام والقائمة الجانبية */
+    .game-cover {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 10px !important;
+    }
+
+    .game-cover img {
+      width: 68px !important;
+      height: 68px !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      border-radius: 14px !important;
+    }
+
+    .game-cover img[src*="robox.png"] {
+      width: 56px !important;
+      height: 56px !important;
+    }
+
+    .menu-thumb {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .menu-thumb img {
+      width: 24px !important;
+      height: 24px !important;
+      object-fit: contain !important;
+      border-radius: 6px !important;
+    }
+
+    /* شريط البحث الفوري */
+    .search-bar-wrap {
+      max-width: 520px;
+      margin: 0 auto 22px;
+      padding: 0 16px;
+    }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      background: rgba(24, 16, 42, 0.85);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      border-radius: 14px;
+      padding: 4px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input-box:focus-within {
+      border-color: #c084fc;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+    }
+
+    .search-input-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f8fafc;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      padding: 10px 8px;
+    }
+
+    .clear-search-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: none;
+    }
+
+    /* أوسمة التميز على البطاقات */
+    .product-card {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .hot-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, #9333ea, #db2777);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.35);
+      z-index: 2;
+    }
+
+    /* أزرار الكمية داخل السلة */
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      border-radius: 8px;
+      padding: 2px 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      color: #e9d5ff;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .qty-val {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* خانة كود الخصم في نافذة الدفع */
+    .promo-box {
+      margin: 12px 0;
+      text-align: right;
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .promo-row input {
+      flex: 1;
+      background: rgba(15, 10, 28, 0.9);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .promo-apply-btn {
+      background: rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #f3e8ff;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* قسم آراء العملاء */
+    .reviews-section {
+      max-width: 1100px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .review-card {
+      background: rgba(24, 16, 42, 0.72);
+      border: 1px solid rgba(192, 132, 252, 0.2);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .review-stars {
+      color: #facc15;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .review-card p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .review-author {
+      font-size: 0.82rem;
+      color: #c084fc;
+      font-weight: 700;
+    }
+
+    /* تنسيق نافذة تفاصيل المنتج */
+    .product-detail-card {
+      text-align: center;
+      max-width: 430px;
+    }
+
+    .detail-media {
+      width: 140px;
+      height: 140px;
+      margin: 12px auto 0;
+      border-radius: 18px;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      overflow: hidden;
+    }
+
+    .detail-media img {
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
+    }
+
+    .detail-delivery-note {
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(192, 132, 252, 0.2);
+      color: #e9d5ff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+
+    /* إشعار الإضافة للسلة Toast */
+    .toast-notification {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, #6b21a8, #9333ea);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(233, 213, 255, 0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      font-size: 0.92rem;
+      font-weight: 700;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-notification.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow top-glow"></div>
+  <div class="bg-glow bottom-glow"></div>
+
+  <!-- شريط الإعلان العلوي -->
+  <div class="top-announcement">
+    ✦ الافتتاح التجريبي لمتجر حلم | HLM — استخدم كود <span>HLM10</span> لخصم 10% على طلبك!
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="nav-right">
+      <button type="button" class="menu-btn" onclick="toggleMenu()">☰ القائمة</button>
+      <a href="#" class="brand">
+        <span class="brand-ar">حلم</span>
+        <span class="brand-divider">|</span>
+        <span class="brand-en">HLM</span>
+      </a>
+    </div>
+
+    <button type="button" class="cart-btn" onclick="toggleCart()">
+      <span>السلة</span>
+      <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <!-- القائمة الجانبية للألعاب والأقسام -->
+  <aside class="side-menu" id="side-menu">
+    <div class="side-menu-header">
+      <h3>القائمة الرئيسية — حلم</h3>
+      <button type="button" class="close-btn" onclick="toggleMenu()">&times;</button>
+    </div>
+    <ul class="menu-list" id="menu-games-list"></ul>
+  </aside>
+
+  <!-- واجهة الترحيب -->
+  <section class="hero">
+    <div class="hero-tag">✦ عالمك الرقمي في روبلوكس</div>
+    <h1>حقق حلمك داخل اللعبة</h1>
+    <p>شحن روبوكس، أسلحة MM2، فواكه Blox Fruits، حيوانات Adopt Me!، وألعاب متنوعة بتنظيم واضح وتواصل مباشر.</p>
+  </section>
+
+  <!-- شبكة الألعاب المرتبة -->
+  <section class="games-section" id="games-section">
+    <h2 class="section-title">الألعاب والأقسام</h2>
+    <div class="games-grid" id="games-grid"></div>
+  </section>
+
+  <!-- أزرار الفلترة السريعة -->
+  <nav class="categories" id="category-filters">
+    <button type="button" class="cat-btn active" onclick="filterItems('all', this)">الكل</button>
+    <button type="button" class="cat-btn" onclick="filterItems('robux', this)">شحن روبوكس</button>
+    <button type="button" class="cat-btn" onclick="filterItems('mm2', this)">MM2</button>
+    <button type="button" class="cat-btn" onclick="filterItems('bloxfruits', this)">Blox Fruits</button>
+    <button type="button" class="cat-btn" onclick="filterItems('adoptme', this)">Adopt Me!</button>
+    <button type="button" class="cat-btn" onclick="filterItems('other', this)">ألعاب أخرى</button>
+  </nav>
+
+  <!-- شريط البحث الفوري -->
+  <div class="search-bar-wrap">
+    <div class="search-input-box">
+      <span>🔍</span>
+      <input type="text" id="product-search" placeholder="ابحث عن غرض، فاكهة، حيوان، أو باقة روبوكس..." oninput="handleSearch(this.value)" />
+      <button type="button" class="clear-search-btn" id="clear-search-btn" onclick="clearSearch()">&times;</button>
+    </div>
+  </div>
+
+  <!-- شبكة المنتجات -->
+  <main class="products-section" id="products-section">
+    <h2 class="section-title" id="products-heading">جميع المنتجات</h2>
+    <div class="store-grid" id="products-container"></div>
+  </main>
+
+  <!-- بانر خيارات الدفع والتسليم -->
+  <section class="payment-banner">
+    <div class="payment-banner-content">
+      <h3>خيارات دفع واضحة وتسليم منظم</h3>
+      <p>أكّد طلبك، أرسل الإيصال واسم حسابك في روبلوكس، واستلم غرضك بعد التحقق.</p>
+      <div class="payment-pills">
+        <span>تحويل بنكي</span>
+        <span>إيصال فوري</span>
+        <span>سيرفر خاص</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- مميزات المتجر -->
+  <section class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>تجاوب سريع</h3>
+      <p>متابعة الطلبات وتنسيق التسليم بأسرع وقت ممكن.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎮</div>
+      <h3>تشكيلة متنوعة</h3>
+      <p>روبوكس، MM2، Blox Fruits، Adopt Me!، وألعاب إضافية.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💎</div>
+      <h3>أسعار مناسبة</h3>
+      <p>خيارات واضحة ومتدرجة تناسب مختلف الميزانيات.</p>
+    </div>
+  </section>
+  <!-- الأسئلة الشائعة -->
+  <section class="faq-section" id="faq-section">
+    <h2 class="section-title">الأسئلة الشائعة</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+          <span>كيف يتم استلام الطلب داخل اللعبة؟</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>بعد إتمام التحويل وإرسال الإيصال مع اسم حسابك في روبلوكس، يتم التنسيق معك للدخول والتسليم وفق نوع الغرض أو اللعبة.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+          <span>هل أقدر أطلب أكثر من غرض في طلب واحد؟</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>أكيد، أضيفي كل الأغراض اللي تبينها إلى السلة وسيتم حساب المجموع الكلي وإرساله في رسالة واحدة.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+          <span>ماذا أفعل بعد الضغط على تأكيد الطلب؟</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>ستفتح لك محادثة واتساب برسالة جاهزة تحتوي على طلباتك، أرفقي صورة إيصال التحويل وأكدي اسم حسابك في روبلوكس.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر البنفسجي الغامق -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-ar">حلم</span>
+          <span class="brand-divider">|</span>
+          <span class="brand-en">HLM</span>
+        </div>
+        <p class="footer-desc">متجر رقمي لعناصر وألعاب روبلوكس وشحن الروبوكس بتصميم غامض ومنظم.</p>
+      </div>
+
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a href="#games-section">الألعاب والأقسام</a></li>
+          <li><a href="#products-section">المنتجات</a></li>
+          <li><a href="#faq-section">الأسئلة الشائعة</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal()">سياسة الاسترجاع والاستبدال</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>التواصل والطلبات</h4>
+        <p class="footer-contact">واتساب الطلبات: 0504419136</p>
+        <p class="footer-contact">التنسيق: عبر الواتساب أو الديسكورد</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>جميع الحقوق محفوظة © متجر حلم | HLM</span>
+    </div>
+  </footer>
+
+  <!-- زر واتساب عائم -->
+  <a href="https://wa.me/966504419136" target="_blank" rel="noopener noreferrer" class="floating-wa">
+    تواصل معنا
+  </a>
+
+  <!-- السلة الجانبية -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>سلة مشترياتك</h3>
+      <button type="button" class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="drawer-body" id="cart-items">
+      <p class="empty-cart">السلة فارغة حالياً.. اختر غرضك!</p>
+    </div>
+    <div class="drawer-footer">
+      <div class="total-line">
+        <span>المجموع الكلي:</span>
+        <strong id="cart-total">0 ريال</strong>
+      </div>
+      <button type="button" class="primary-btn" onclick="openModal()">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- نافذة الدفع والتحويل -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-card">
+      <button type="button" class="close-modal" onclick="closeModal()">&times;</button>
+      <h3>إتمام الطلب — متجر حلم</h3>
+      <div class="amount-box">
+        <span>المبلغ المطلوب تحويله:</span>
+        <strong id="modal-total">0 ريال</strong>
+      </div>
+
+      <!-- خانة كود الخصم -->
+      <div class="promo-box">
+        <label class="input-label" for="promo-input">كود الخصم (اختياري):</label>
+        <div class="promo-row">
+          <input type="text" id="promo-input" placeholder="مثال: HLM10" />
+          <button type="button" class="promo-apply-btn" onclick="applyPromoCode()">تطبيق</button>
+        </div>
+        <small id="promo-feedback" style="display:block; margin-top:4px;"></small>
+      </div>
+
+      <div class="bank-details">
+        <p><strong>البنك:</strong> مصرف الراجحي</p>
+        <div class="iban-row">
+          <span id="iban-code">SA5480000859608012216135</span>
+          <button type="button" onclick="copyIban()">نسخ</button>
+        </div>
+        <small id="copy-feedback"></small>
+      </div>
+
+      <label class="input-label" for="roblox-username">اسم حسابك في روبلوكس (Username):</label>
+      <input type="text" id="roblox-username" placeholder="مثال: HLM_Player" />
+
+      <button type="button" class="confirm-btn" onclick="submitOrder()">تأكيد الطلب وإرسال الإيصال</button>
+    </div>
+  </div>
+
+  <!-- نافذة سياسة الاسترجاع والاستبدال -->
+  <div class="modal-backdrop" id="policy-modal">
+    <div class="modal-card policy-card">
+      <button type="button" class="close-modal" onclick="closePolicyModal()">&times;</button>
+      <h3>سياسة الاسترجاع والاستبدال — متجر حلم | HLM</h3>
+      <div class="policy-text">
+        <p><strong>1. طبيعة المنتجات الرقمية:</strong> نظراً لأن المنتجات عبارة عن عناصر افتراضية أو شحن رقمي داخل الألعاب يتم تسليمها بعد تأكيد الطلب، لا يمكن إرجاع أو استبدال الطلب بعد إتمام التسليم الناجح للغرض أو الشحن إلى الحساب المحدد.</p>
+        <p><strong>2. عدم إتمام التسليم أو وجود خطأ من المتجر:</strong> في حال تعذر تسليم الطلب أو حدوث خلل من جانب المتجر قبل إتمام التنفيذ، يتم التنسيق مع العميل لتعويضه بمنتج بديل متفق عليه أو استرجاع المبلغ المدفوع عبر القنوات المعتمدة.</p>
+        <p><strong>3. دقة بيانات الحساب:</strong> يتحمل العميل مسؤولية صحة اسم المستخدم (Username) في روبلوكس والتواصل خلال المدة المتفق عليها لإتمام التسليم.</p>
+        <p><strong>4. التواصل والدعم:</strong> لأي استفسار أو متابعة طلب، يمكن التواصل عبر واتساب المتجر: <strong>0504419136</strong>.</p>
+      </div>
+      <button type="button" class="primary-btn" onclick="closePolicyModal()">فهمت وإغلاق</button>
+    </div>
+  </div>
+
+  <!-- نافذة تفاصيل المنتج -->
+  <div class="modal-backdrop" id="product-details-modal" onclick="if(event.target === this) closeProductModal()">
+    <div class="modal-card product-detail-card">
+      <button type="button" class="close-modal" onclick="closeProductModal()">&times;</button>
+      <span class="game-badge" id="detail-game-badge"></span>
+      <div class="detail-media" id="detail-media"></div>
+      <h3 id="detail-title" style="margin: 12px 0 8px;"></h3>
+      <p id="detail-desc" style="color: #cbd5e1; line-height: 1.7; margin-bottom: 14px;"></p>
+      <div class="detail-delivery-note">⚡ طريقة التسليم: تسليم منظم داخل اللعبة أو الحساب بعد تأكيد الطلب.</div>
+      <div class="amount-box" style="margin-top: 14px;">
+        <span>السعر:</span>
+        <strong id="detail-price">0 ريال</strong>
+      </div>
+      <button type="button" class="primary-btn" id="detail-add-btn">أضف إلى السلة</button>
+    </div>
+  </div>
+
+  <!-- إشعار الإضافة للسلة -->
+  <div class="toast-notification" id="toast-notification"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
